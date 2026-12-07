@@ -136,7 +136,11 @@ export async function prepareUpload(input: { name: string; type: string; size: n
   return { uploadUrl: `${cfg.url}/storage/v1${url}`, path, kind: t.kind };
 }
 
-export async function registerMedia(input: { path: string; kind: "image" | "video"; title: string }) {
+export async function registerMedia(input: {
+  path: string;
+  kind: "image" | "video";
+  title: string;
+}): Promise<{ error?: string; url?: string }> {
   await requireAdmin();
   const cfg = sbConfig();
   if (!cfg || !/^[a-z0-9][a-z0-9.-]*$/.test(input.path) || !["image", "video"].includes(input.kind)) {
@@ -157,7 +161,7 @@ export async function registerMedia(input: { path: string; kind: "image" | "vide
     return { error: "Uploaded, but could not save the record." };
   }
   publish();
-  return {};
+  return { url: `${cfg.url}/storage/v1/object/public/${BUCKET}/${input.path}` };
 }
 
 export async function updateMedia(form: FormData) {
@@ -217,4 +221,30 @@ export async function setSlot(form: FormData) {
   }
   publish();
   redirect("/admin/photos?saved=1");
+}
+
+// ---------------------------------------------------------------- on-page editing
+export async function listImages() {
+  await requireAdmin();
+  const rows = await sb<Media[]>(`media?select=*&kind=eq.image&order=created_at.desc`);
+  return rows.map((m) => ({ url: m.url, label: m.title || m.path }));
+}
+
+/** Used by the on-page "Replace photo" dialog. An empty url resets the slot to its default. */
+export async function setSlotInline(slot: string, url: string, alt: string): Promise<{ error?: string }> {
+  await requireAdmin();
+  if (!Object.hasOwn(PHOTOS, slot)) return { error: "Unknown photo spot." };
+  if (!url) {
+    await sb(`photo_slots?slot=eq.${slot}`, { method: "DELETE" });
+  } else {
+    const known = await sb<{ id: string }[]>(`media?select=id&url=eq.${encodeURIComponent(url)}&kind=eq.image&limit=1`);
+    if (!known.length) return { error: "That photo isn't in the library." };
+    await sb("photo_slots?on_conflict=slot", {
+      method: "POST",
+      prefer: "resolution=merge-duplicates",
+      body: { slot, url, alt: alt.trim().slice(0, 300) || null, updated_at: new Date().toISOString() },
+    });
+  }
+  publish();
+  return {};
 }

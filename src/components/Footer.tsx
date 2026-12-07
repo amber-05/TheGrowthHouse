@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <p className="footer-brand">
-              Build bigger.<br /><em>Grow together.</em>
+              Better business.<br /><em>Built together.</em>
             </p>
             <p style={{ marginTop: "1.25rem", maxWidth: "26rem" }}>
               {SITE.description}
@@ -28,11 +28,11 @@ export default function Footer() {
             </ul>
           </div>
           <div className="footer-col">
-            <h4>Apply</h4>
+            <h4>Work with us</h4>
             <ul>
-              <li><Link href="/founders-club#apply">Founders Club</Link></li>
-              <li><Link href="/investors-club#apply">Investors Club</Link></li>
-              <li><Link href="/other-services">Enquire about a service</Link></li>
+              <li><Link href="/founders-club#apply">For founders</Link></li>
+              <li><Link href="/investors-club#apply">For investors</Link></li>
+              <li><Link href="/other-services#enquire">Discuss a business need</Link></li>
             </ul>
           </div>
         </div>

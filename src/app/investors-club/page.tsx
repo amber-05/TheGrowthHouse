@@ -38,11 +38,11 @@ const FAQ = [
 export default function InvestorsClub() {
   return (
     <>
-      <section className="page-hero page-hero--forest" aria-labelledby="h1">
+      <section className="page-hero page-hero--dark" aria-labelledby="h1">
         <div className="container page-hero__grid">
           <div className="page-hero__copy">
             <p className="eyebrow">Investors Club</p>
-            <h1 id="h1" className="h-display" style={{ fontSize: "clamp(2.7rem, 5.6vw, 4.9rem)" }}>
+            <h1 id="h1" className="h-display">
               Capital is important. <em>Context matters just as much.</em>
             </h1>
             <p className="lead">
@@ -50,7 +50,7 @@ export default function InvestorsClub() {
               build, and who care about the person as much as the pitch.
             </p>
             <div className="btn-row">
-              <a href="#apply" className="btn btn--terracotta">
+              <a href="#apply" className="btn">
                 Apply to join <Icon name="arrow" size={18} />
               </a>
               <a href="#mindset" className="btn btn--ghost-light">The mindset</a>
@@ -60,12 +60,13 @@ export default function InvestorsClub() {
               investment advice or promise deals, funding or returns.
             </p>
           </div>
-          <Photo slot="investorsHero" className="page-hero__photo page-hero__photo--tall" sizes="(min-width: 960px) 40vw, 100vw" priority />
+          <Photo slot="investorsHero" className="page-hero__photo" sizes="(min-width: 960px) 40vw, 100vw" priority />
         </div>
       </section>
 
       <section id="mindset" className="section" aria-labelledby="mindset-title">
-        <div className="container split">
+        <div className="container">
+          <div className="split">
           <Reveal>
             <p className="eyebrow">Philosophy</p>
             <h2 id="mindset-title" className="h-xl" style={{ marginTop: "1rem" }}>
@@ -73,30 +74,30 @@ export default function InvestorsClub() {
             </h2>
           </Reveal>
           <Reveal>
-            <p className="h-lg" style={{ color: "var(--forest)", lineHeight: 1.2 }}>
+            <p className="h-lg" style={{ color: "var(--ink)" }}>
               Good investors remember what it felt like to make payroll, land a first customer and
               doubt the plan at two in the morning. That memory shapes how they back people.
             </p>
           </Reveal>
+          </div>
+          <Photo slot="investorMeeting" className="wide-photo" sizes="(min-width: 1200px) 1200px, 100vw" />
         </div>
       </section>
 
-      <section className="section section--forest" style={{ paddingBlock: "clamp(3.5rem, 8vw, 6rem)" }} aria-labelledby="offer-title">
+      <section className="section section--tint" aria-labelledby="offer-title">
         <div className="container">
           <Reveal>
-            <h2 id="offer-title" className="h-xl" style={{ marginBottom: "3rem", maxWidth: "16ch" }}>
+            <h2 id="offer-title" className="h-xl" style={{ marginBottom: "2.5rem" }}>
               What membership <em>looks like.</em>
             </h2>
           </Reveal>
           <div className="grid-3">
             {OFFER.map((o, i) => (
               <Reveal key={o.t} delay={i * 80}>
-                <article className="card" style={{ background: "rgba(245,242,233,.07)", border: "1px solid rgba(245,242,233,.14)", height: "100%" }}>
-                  <div className="icon-badge" style={{ background: "var(--terracotta-btn)", color: "var(--ivory)" }}>
-                    <Icon name={o.icon} />
-                  </div>
+                <article className="card">
+                  <Icon name={o.icon} />
                   <h3>{o.t}</h3>
-                  <p style={{ color: "#c3ccb7" }}>{o.d}</p>
+                  <p>{o.d}</p>
                 </article>
               </Reveal>
             ))}
@@ -127,7 +128,7 @@ export default function InvestorsClub() {
         </section>
       )}
 
-      <section id="apply" className="section section--sand" aria-labelledby="apply-title">
+      <section id="apply" className="section" aria-labelledby="apply-title">
         <div className="container split">
           <Reveal>
             <p className="eyebrow">Apply</p>
@@ -138,7 +139,7 @@ export default function InvestorsClub() {
               Applications are reviewed personally, and background details are verified before
               anything is shared with the community.
             </p>
-            <p className="disclaimer" style={{ marginTop: "1.5rem", color: "var(--body)" }}>
+            <p className="disclaimer" style={{ marginTop: "1.5rem" }}>
               Submitting an application is not an offer or a solicitation of any investment, and
               nothing here guarantees funding or returns.{" "}
               <Link href="/terms" style={{ fontWeight: 600 }}>Read our terms</Link>.
@@ -150,7 +151,7 @@ export default function InvestorsClub() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="faq-title">
+      <section className="section section--tint" aria-labelledby="faq-title">
         <div className="container split">
           <h2 id="faq-title" className="h-xl">Before you <em>apply.</em></h2>
           <Faq items={FAQ} />

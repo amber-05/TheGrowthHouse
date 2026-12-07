@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/Icon";
+import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
 import SupporterGrid from "@/components/SupporterGrid";
 import { SUPPORTERS } from "@/config/supporters";
@@ -15,11 +16,11 @@ export const metadata: Metadata = {
 export default function OurSupporters() {
   return (
     <>
-      <section className="page-hero page-hero--blush" aria-labelledby="h1">
-        <div className="container">
+      <section className="page-hero page-hero--dark" aria-labelledby="h1">
+        <div className="container page-hero__grid">
           <div className="page-hero__copy">
             <p className="eyebrow">Our Supporters</p>
-            <h1 id="h1" className="h-display" style={{ fontSize: "clamp(2.8rem, 6vw, 5.2rem)" }}>
+            <h1 id="h1" className="h-display">
               The founders <em>behind the ecosystem.</em>
             </h1>
             <p className="lead">
@@ -27,16 +28,17 @@ export default function OurSupporters() {
               to hear their story in their own words.
             </p>
           </div>
+          <Photo slot="supportersHero" className="page-hero__photo" sizes="(min-width: 900px) 45vw, 100vw" priority />
         </div>
       </section>
 
-      <section className="section" aria-label="Supporters" style={{ paddingTop: "clamp(2rem, 5vw, 4rem)" }}>
+      <section className="section" aria-label="Supporters">
         <div className="container">
           <Reveal>
             <SupporterGrid items={SUPPORTERS} />
           </Reveal>
           <Reveal>
-            <div className="btn-row" style={{ marginTop: "3rem", justifyContent: "center" }}>
+            <div className="btn-row" style={{ marginTop: "2.5rem" }}>
               <Link href="/founders-club#apply" className="btn">
                 Join the Founders Club <Icon name="arrow" size={18} />
               </Link>

@@ -4,6 +4,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 const COOKIE = "tgh_admin";
+const MARKER = "tgh_edit";
 const TTL_S = 60 * 60 * 24 * 7;
 
 const secret = () => {
@@ -42,10 +43,18 @@ export async function startSession() {
     path: "/",
     maxAge: TTL_S,
   });
+  // Not a credential: tells the browser to show edit tools. Every edit is still checked server-side.
+  (await cookies()).set(MARKER, "1", {
+    sameSite: "strict",
+    path: "/",
+    maxAge: TTL_S,
+    secure: process.env.NODE_ENV === "production",
+  });
 }
 
 export async function endSession() {
   (await cookies()).delete(COOKIE);
+  (await cookies()).delete(MARKER);
 }
 
 export async function isAdmin() {

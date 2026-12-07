@@ -35,7 +35,7 @@ export default async function BlogPost({ params }: Props) {
       <div className="container post__wrap">
         <Link href="/blog" className="post__back">← All articles</Link>
         <p className="eyebrow">{date}</p>
-        <h1 className="h-display" style={{ fontSize: "clamp(2.4rem, 5vw, 4rem)" }}>{post.title}</h1>
+        <h1 className="h-display">{post.title}</h1>
         {post.excerpt && <p className="lead">{post.excerpt}</p>}
         {post.cover_url && (
           // eslint-disable-next-line @next/next/no-img-element

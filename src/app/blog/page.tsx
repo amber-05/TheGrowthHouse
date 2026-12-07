@@ -17,18 +17,18 @@ export default async function Blog() {
   const posts = await listPublishedPosts();
   return (
     <>
-      <section className="page-hero page-hero--blush" aria-labelledby="h1">
+      <section className="page-hero page-hero--tint" aria-labelledby="h1">
         <div className="container">
           <div className="page-hero__copy">
             <p className="eyebrow">Blog</p>
-            <h1 id="h1" className="h-display" style={{ fontSize: "clamp(2.8rem, 6vw, 5.2rem)" }}>
+            <h1 id="h1" className="h-display">
               Notes for <em>founders.</em>
             </h1>
             <p className="lead">Stories, lessons and practical advice from The Growth House community.</p>
           </div>
         </div>
       </section>
-      <section className="section" aria-label="Posts" style={{ paddingTop: "clamp(2rem, 5vw, 4rem)" }}>
+      <section className="section" aria-label="Posts">
         <div className="container">
           {posts.length === 0 ? (
             <p>New articles are on the way. Check back soon.</p>

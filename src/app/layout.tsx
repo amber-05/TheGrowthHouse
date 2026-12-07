@@ -1,30 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
-import PaperTear from "@/components/PaperTear";
+import { Inter, Manrope } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import EditLayer from "@/components/EditLayer";
 import { SITE } from "@/config/site";
 import "./globals.css";
 
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
-  display: "swap",
-});
+const head = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name} — Great businesses aren’t built alone`, template: `%s — ${SITE.name}` },
+  title: { default: `${SITE.name} — B2B growth, built together`, template: `%s — ${SITE.name}` },
   description: SITE.description,
   openGraph: { type: "website", siteName: SITE.name, title: SITE.name, description: SITE.description, url: "/" },
   twitter: { card: "summary", title: SITE.name, description: SITE.description },
   alternates: { canonical: "/" },
 };
 
-export const viewport: Viewport = { themeColor: "#F5F2E9" };
+export const viewport: Viewport = { themeColor: "#FFFFFF" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -36,20 +30,14 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${head.variable} ${sans.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){var d=document.documentElement;try{var force=/[?&]intro=1/.test(location.search);if((!force&&sessionStorage.getItem('tg-tear'))||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('no-tear')}else{d.classList.add('tear-wait');setTimeout(function(){d.classList.remove('tear-wait')},8000)}}catch(e){d.classList.add('no-tear')}})()`,
-          }}
-        />
-        <noscript><style>{`.tear{display:none}`}</style></noscript>
-        <PaperTear />
         <a className="skip-link" href="#main">Skip to content</a>
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <EditLayer />
       </body>
     </html>
   );

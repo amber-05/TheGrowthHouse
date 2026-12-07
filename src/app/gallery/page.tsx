@@ -13,17 +13,17 @@ export default async function Gallery() {
   const items = await listGallery();
   return (
     <>
-      <section className="page-hero page-hero--blush" aria-labelledby="h1">
+      <section className="page-hero page-hero--tint" aria-labelledby="h1">
         <div className="container">
           <div className="page-hero__copy">
             <p className="eyebrow">Gallery</p>
-            <h1 id="h1" className="h-display" style={{ fontSize: "clamp(2.8rem, 6vw, 5.2rem)" }}>
+            <h1 id="h1" className="h-display">
               Moments from <em>the community.</em>
             </h1>
           </div>
         </div>
       </section>
-      <section className="section" aria-label="Photos and videos" style={{ paddingTop: "clamp(2rem, 5vw, 4rem)" }}>
+      <section className="section" aria-label="Photos and videos">
         <div className="container">
           {items.length === 0 ? (
             <p>Photos and videos will appear here soon.</p>

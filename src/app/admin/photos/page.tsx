@@ -9,12 +9,19 @@ const LABELS: Record<PhotoSlot, string> = {
   community1: "Home: community photo 1",
   community2: "Home: community photo 2",
   community3: "Home: community photo 3",
-  foundersHero: "Founders Club: top photo",
-  investorsHero: "Investors Club: top photo",
-  servicesHero: "Other Services: top photo",
+  foundersHero: "Founders Club: top photo (also on home)",
+  investorsHero: "Investors Club: top photo (also on home)",
+  servicesHero: "Other Services: top photo (also on home)",
+  supportersHero: "Our Supporters: top photo",
+  serviceDiagnostic: "Service card: Business Diagnostic",
+  serviceDiligence: "Service card: Due Diligence Support",
+  serviceDeck: "Service card: Pitch Deck Development",
+  servicePartner: "Service card: Growth Partner",
+  serviceFinance: "Service card: Financial Support",
+  serviceLegal: "Service card: Legal & Compliance Support",
   boardroom: "Photo band: boardroom",
   pitching: "Photo band: pitching",
-  investorMeeting: "Photo band: investor meeting",
+  investorMeeting: "Investor meeting (Investors Club and home band)",
   startupOffice: "Photo band: startup office",
   leadership: "Photo band: leadership",
   networking: "Photo band: networking",
@@ -33,7 +40,7 @@ export default async function AdminPhotos({ searchParams }: { searchParams: Prom
       <h1 className="h-lg">Page photos</h1>
       <p>
         Choose which uploaded photo appears in each spot on the website. Spots left on “Default” show the built-in
-        illustration (and the photo bands stay hidden). Upload photos first under Photos &amp; videos.
+        stock photo. Photos in these spots display in black and white. Upload photos first under Photos &amp; videos.
       </p>
       {saved && <p className="admin__ok" role="status">Saved. The change is live.</p>}
       {media === null && <p className="admin__error">Could not load the library. Check the Supabase setup.</p>}
@@ -45,10 +52,8 @@ export default async function AdminPhotos({ searchParams }: { searchParams: Prom
               <form action={setSlot} className="admin__form admin__slot">
                 <input type="hidden" name="slot" value={slot} />
                 <strong>{LABELS[slot]}</strong>
-                {o && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img className="admin__slotimg" src={o.url} alt="" loading="lazy" />
-                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="admin__slotimg" src={o?.url ?? PHOTOS[slot].src} alt="" loading="lazy" />
                 <label className="admin__field">
                   <span>Photo</span>
                   <select name="url" defaultValue={o?.url ?? ""}>

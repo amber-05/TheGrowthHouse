@@ -13,12 +13,12 @@ export const metadata: Metadata = {
   openGraph: { title: "Founders Club — The Growth House", url: "/founders-club" },
 };
 
-const AREAS: { icon: IconName; tone: string; t: string; d: string }[] = [
-  { icon: "network", tone: "ivory", t: "Founder networking", d: "Meet other people building businesses, share what is working, and find peers who understand the road you are on." },
-  { icon: "compass", tone: "lavender", t: "Strategic guidance", d: "Talk through decisions with experienced business leaders who can offer perspective on strategy, priorities and direction." },
-  { icon: "fundraise", tone: "mustard", t: "Fundraising preparation", d: "Understand what investors look for and present your business clearly. We help you prepare; we do not promise funding." },
-  { icon: "sprout", tone: "blush", t: "Mentorship", d: "Learn from people who have built, scaled and, at times, struggled with businesses of their own." },
-  { icon: "expert", tone: "sand", t: "Expert support", d: "Access specialists across areas such as finance, legal and compliance, operations and growth when you need a deeper look." },
+const AREAS: { icon: IconName; t: string; d: string }[] = [
+  { icon: "network", t: "Founder networking", d: "Meet other people building businesses, share what is working, and find peers who understand the road you are on." },
+  { icon: "compass", t: "Strategic guidance", d: "Talk through decisions with experienced business leaders who can offer perspective on strategy, priorities and direction." },
+  { icon: "fundraise", t: "Fundraising preparation", d: "Understand what investors look for and present your business clearly. We help you prepare; we do not promise funding." },
+  { icon: "sprout", t: "Mentorship", d: "Learn from people who have built, scaled and, at times, struggled with businesses of their own." },
+  { icon: "expert", t: "Expert support", d: "Access specialists across areas such as finance, legal and compliance, operations and growth when you need a deeper look." },
 ];
 
 const PLANS: { name: string; price: string; was?: string; per?: string; save?: string; best?: boolean }[] = [
@@ -44,11 +44,11 @@ const FAQ = [
 export default function FoundersClub() {
   return (
     <>
-      <section className="page-hero" aria-labelledby="h1">
+      <section className="page-hero page-hero--tint" aria-labelledby="h1">
         <div className="container apply-hero">
           <div className="apply-hero__copy">
             <p className="eyebrow">Founders Club</p>
-            <h1 id="h1" className="h-display" style={{ fontSize: "clamp(2.8rem, 6vw, 5.2rem)" }}>
+            <h1 id="h1" className="h-display">
               Build your business. <em>Find your people.</em>
             </h1>
             <p className="lead">
@@ -74,13 +74,13 @@ export default function FoundersClub() {
         </div>
       </section>
 
-      <section className="section section--sage" aria-labelledby="support-title">
+      <section className="section" aria-labelledby="support-title">
         <div className="container">
           <Reveal>
             <div className="section-intro section-intro--split">
               <div>
                 <p className="eyebrow">What you get</p>
-                <h2 id="support-title" className="h-xl" style={{ marginTop: "1rem" }}>
+                <h2 id="support-title" className="h-xl">
                   What the club <em>offers.</em>
                 </h2>
               </div>
@@ -94,15 +94,15 @@ export default function FoundersClub() {
           <div className="grid-3">
             {AREAS.map((a, i) => (
               <Reveal key={a.t} delay={(i % 3) * 80}>
-                <article className={`card card--${a.tone}`} style={{ height: "100%" }}>
-                  <div className="icon-badge"><Icon name={a.icon} /></div>
+                <article className="card">
+                  <Icon name={a.icon} />
                   <h3>{a.t}</h3>
                   <p>{a.d}</p>
                 </article>
               </Reveal>
             ))}
             <Reveal delay={160}>
-              <a href="#apply" className="card card--forest" style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+              <a href="#apply" className="card card--dark">
                 <h3>Ready when you are.</h3>
                 <span className="card__cta">Apply to the club <Icon name="arrow" size={18} /></span>
               </a>
@@ -111,14 +111,16 @@ export default function FoundersClub() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="pricing-title" id="pricing">
+      <section className="section section--tint" aria-labelledby="pricing-title" id="pricing">
         <div className="container">
           <Reveal>
-            <div className="section-intro center" style={{ textAlign: "center", justifyItems: "center" }}>
-              <p className="eyebrow">Membership pricing</p>
-              <h2 id="pricing-title" className="h-xl" style={{ maxWidth: "18ch" }}>
-                Choose how long you <em>want to build with us.</em>
-              </h2>
+            <div className="section-intro">
+              <div>
+                <p className="eyebrow">Membership pricing</p>
+                <h2 id="pricing-title" className="h-xl">
+                  Choose how long you <em>want to build with us.</em>
+                </h2>
+              </div>
             </div>
           </Reveal>
           <div className="pricing">
@@ -148,12 +150,12 @@ export default function FoundersClub() {
       <section className="section" aria-labelledby="how-title">
         <div className="container">
           <Reveal>
-            <h2 id="how-title" className="h-xl" style={{ marginBottom: "3rem" }}>
+            <h2 id="how-title" className="h-xl" style={{ marginBottom: "2.5rem" }}>
               How it <em>works.</em>
             </h2>
             <ol className="steps">
               {STEPS.map((s, i) => (
-                <li key={s.t} className="step step--light">
+                <li key={s.t} className="step">
                   <span className="step__n">0{i + 1}</span>
                   <h3>{s.t}</h3>
                   <p>{s.d}</p>
@@ -164,7 +166,7 @@ export default function FoundersClub() {
         </div>
       </section>
 
-      <section className="section section--forest" aria-labelledby="faq-title">
+      <section className="section section--dark" aria-labelledby="faq-title">
         <div className="container split">
           <h2 id="faq-title" className="h-xl">Before you <em>apply.</em></h2>
           <Faq items={FAQ} />

@@ -1,3 +1,5 @@
+import type { PhotoSlot } from "./photos";
+
 export type ServiceId =
   | "due-diligence"
   | "pitch-deck"
@@ -9,9 +11,10 @@ export type ServiceId =
 export type Service = {
   id: ServiceId;
   title: string;
-  /** Icon name from components/Icon.tsx and the card colour. */
+  /** Icon name from components/Icon.tsx. */
   icon: "diagnostic" | "diligence" | "deck" | "partner" | "finance" | "legal";
-  tone: "sage" | "blush" | "lavender" | "mustard" | "sand";
+  /** Photography slot from config/photos.ts. */
+  photo: PhotoSlot;
   summary: string;
   points: string[];
 };
@@ -20,7 +23,7 @@ export const SERVICES: Service[] = [
   {
     id: "diagnostic-report",
     icon: "diagnostic",
-    tone: "mustard",
+    photo: "serviceDiagnostic",
     title: "Business Diagnostic",
     summary:
       "An honest health-check of where the business stands today across strategy, operations, people and finance, with a written view of where to focus next.",
@@ -29,7 +32,7 @@ export const SERVICES: Service[] = [
   {
     id: "due-diligence",
     icon: "diligence",
-    tone: "lavender",
+    photo: "serviceDiligence",
     title: "Due Diligence Support",
     summary:
       "An independent look at a business before you commit to it. We go through the financials, operations, market position and risks, and give you a clear written view so you can decide with your eyes open.",
@@ -38,7 +41,7 @@ export const SERVICES: Service[] = [
   {
     id: "pitch-deck",
     icon: "deck",
-    tone: "blush",
+    photo: "serviceDeck",
     title: "Pitch Deck Development",
     summary:
       "We help you turn the story of your business into a deck investors can follow: the problem, the opportunity, how you make money and what you are asking for, told plainly and designed with care.",
@@ -47,7 +50,7 @@ export const SERVICES: Service[] = [
   {
     id: "growth-partner",
     icon: "partner",
-    tone: "sage",
+    photo: "servicePartner",
     title: "Growth Partner",
     summary:
       "An experienced person to think with. Regular working sessions with owners and leadership teams on strategy, priorities and the next stage of growth.",
@@ -56,7 +59,7 @@ export const SERVICES: Service[] = [
   {
     id: "financial-support",
     icon: "finance",
-    tone: "sand",
+    photo: "serviceFinance",
     title: "Financial Support",
     summary:
       "Experienced financial help for owners who want clearer numbers and a firmer plan, from day-to-day planning to preparing for a raise.",
@@ -70,7 +73,7 @@ export const SERVICES: Service[] = [
   {
     id: "legal-compliance",
     icon: "legal",
-    tone: "lavender",
+    photo: "serviceLegal",
     title: "Legal & Compliance Support",
     summary:
       "Practical legal and compliance help so the business is set up properly, documented clearly and kept on the right side of the rules.",

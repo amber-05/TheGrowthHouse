@@ -55,7 +55,7 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
-          <Link href="/founders-club#apply" className="btn btn--sm">Join the club</Link>
+          <Link href="/other-services#enquire" className="btn btn--sm">Talk to us</Link>
         </nav>
       </div>
       <span ref={progress} className="progress" aria-hidden="true" />

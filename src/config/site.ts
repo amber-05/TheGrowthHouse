@@ -1,7 +1,7 @@
 export const SITE = {
   name: "The Growth House",
   url: "https://the-growth-house.vercel.app",
-  description: "A business ecosystem connecting founders, investors and experienced business leaders.",
+  description: "A B2B growth partner connecting ambitious businesses with strategic guidance, specialist support and the right people.",
   /**
    * Set NEXT_PUBLIC_CONTACT_EMAIL (e.g. hello@yourdomain.com) and it appears in
    * the footer and legal pages. Until then those places omit it.

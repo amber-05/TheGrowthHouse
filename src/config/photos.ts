@@ -1,9 +1,11 @@
 /**
- * Photography slots. To use a real photo, drop the file into
- * /public/images/photos and set `src` (e.g. "/images/photos/hero-main.jpg").
- * Slots without a `src` render a branded illustrated panel, so the layout
- * never shows a broken or invented image. Write `alt` to describe the real
- * photo once it is in place, and only use photos you have the rights to.
+ * Photography slots. Each has a default photo in /public/images/photos; an admin can
+ * swap any of them on the live site or at /admin/photos (no redeploy needed).
+ *
+ * The defaults are stock photographs from Unsplash (Unsplash License: free for
+ * commercial use). They are illustrative, not pictures of The Growth House or its
+ * members, so never caption them as real events or people. The comment on each line
+ * is the Unsplash image id. Photos are shown in black and white by the stylesheet.
  */
 export type PhotoSlot =
   | "heroMain"
@@ -14,6 +16,13 @@ export type PhotoSlot =
   | "foundersHero"
   | "investorsHero"
   | "servicesHero"
+  | "supportersHero"
+  | "serviceDiagnostic"
+  | "serviceDiligence"
+  | "serviceDeck"
+  | "servicePartner"
+  | "serviceFinance"
+  | "serviceLegal"
   | "boardroom"
   | "pitching"
   | "investorMeeting"
@@ -21,32 +30,36 @@ export type PhotoSlot =
   | "leadership"
   | "networking";
 
-export type Tone = "sage" | "blush" | "lavender" | "mustard" | "terracotta" | "olive" | "sand";
-
 type PhotoConfig = {
-  src?: string;
+  src: string;
   alt: string;
-  /** Fallback panel colour and motif. */
-  tone: Tone;
-  art: "arch" | "rings" | "waves" | "sun";
   /** CSS object-position for cropped photos. */
   position?: string;
 };
 
+const dir = "/images/photos";
+
 export const PHOTOS: Record<PhotoSlot, PhotoConfig> = {
-  heroMain: { alt: "Founders in conversation around a table", tone: "sage", art: "arch" },
-  heroSmall: { alt: "A founder working at a laptop", tone: "blush", art: "sun" },
-  community1: { alt: "A roundtable discussion between business owners", tone: "olive", art: "rings" },
-  community2: { alt: "Two founders comparing notes", tone: "lavender", art: "waves" },
-  community3: { alt: "A working session on a business plan", tone: "mustard", art: "arch" },
-  foundersHero: { alt: "A founder in a working session with peers", tone: "sage", art: "arch" },
-  investorsHero: { alt: "An investor in conversation with a founder", tone: "olive", art: "rings" },
-  servicesHero: { alt: "Advisers and a founder reviewing a plan together", tone: "blush", art: "waves" },
-  // Credibility gallery. Shown only once a real photo is set (see components/PhotoBand.tsx).
-  boardroom: { alt: "A boardroom discussion around a long table", tone: "olive", art: "rings" },
-  pitching: { alt: "A founder pitching an idea to a small group", tone: "mustard", art: "arch" },
-  investorMeeting: { alt: "An investor and a founder in conversation", tone: "sage", art: "waves" },
-  startupOffice: { alt: "A bright startup office with a team at work", tone: "lavender", art: "sun" },
-  leadership: { alt: "A leadership team meeting", tone: "blush", art: "arch" },
-  networking: { alt: "Business owners networking at an evening event", tone: "sand", art: "rings" },
+  heroMain: { src: `${dir}/hero-main.jpg`, alt: "A leadership team meeting in a glass-walled boardroom" }, // 1542744095-fcf48d80b0fd
+  heroSmall: { src: `${dir}/hero-small.jpg`, alt: "Colleagues in discussion across a table with a laptop" }, // 1517245386807-bb43f82c33c4
+  community1: { src: `${dir}/community-1.jpg`, alt: "A speaker addressing a seated team in an office" }, // 1556761175-5973dc0f32e7
+  community2: { src: `${dir}/community-2.jpg`, alt: "Two colleagues reviewing work on a screen" }, // 1531482615713-2afd69097998
+  community3: { src: `${dir}/community-3.jpg`, alt: "A working session over documents and laptops" }, // 1454165804606-c3d57bc86b40
+  foundersHero: { src: `${dir}/founders-hero.jpg`, alt: "Three people reviewing a plan on a laptop" }, // 1573167243872-43c6433b9d40
+  investorsHero: { src: `${dir}/investors-hero.jpg`, alt: "A handshake across a meeting table" }, // 1521791136064-7986c2920216
+  servicesHero: { src: `${dir}/services-hero.jpg`, alt: "Advisers going through paperwork together" }, // 1565688534245-05d6b5be184a
+  supportersHero: { src: `${dir}/supporters-hero.jpg`, alt: "An audience at a business conference" }, // 1540575467063-178a50c2df87
+  serviceDiagnostic: { src: `${dir}/service-diagnostic.jpg`, alt: "Business reports and charts spread across a desk" }, // 1434626881859-194d67b2b86f
+  serviceDiligence: { src: `${dir}/service-diligence.jpg`, alt: "Documents being checked line by line" }, // 1562564055-71e051d33c19
+  serviceDeck: { src: `${dir}/service-deck.jpg`, alt: "A team arranging a presentation storyline on a wall" }, // 1552664730-d307ca884978
+  servicePartner: { src: `${dir}/service-partner.jpg`, alt: "A one-to-one advisory session" }, // 1551836022-d5d88e9218df
+  serviceFinance: { src: `${dir}/service-finance.jpg`, alt: "Financial charts being reviewed on a laptop" }, // 1542744173-05336fcc7ad4
+  serviceLegal: { src: `${dir}/service-legal.jpg`, alt: "A document being signed" }, // 1450101499163-c8848c66ca85
+  // "In the room" and "How we work" photo bands.
+  boardroom: { src: `${dir}/boardroom.jpg`, alt: "A boardroom discussion around a long table" }, // 1573164574572-cb89e39749b4
+  pitching: { src: `${dir}/pitching.jpg`, alt: "A presentation to a group in a meeting room" }, // 1542744173-8e7e53415bb0
+  investorMeeting: { src: `${dir}/investor-meeting.jpg`, alt: "A meeting in conversation around a conference table" }, // 1573496130407-57329f01f769
+  startupOffice: { src: `${dir}/startup-office.jpg`, alt: "A team at work in an open office" }, // 1556761175-b413da4baf72
+  leadership: { src: `${dir}/leadership.jpg`, alt: "A management team meeting" }, // 1568992687947-868a62a9f521
+  networking: { src: `${dir}/networking.jpg`, alt: "Professionals talking at a networking gathering" }, // 1515187029135-18ee286d815b
 };

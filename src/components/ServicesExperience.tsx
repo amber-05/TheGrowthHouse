@@ -12,9 +12,15 @@ const isServiceId = (v: string | null): v is ServiceId => SERVICES.some((s) => s
 /**
  * Service cards plus the enquiry form. Choosing a card (or arriving with
  * ?service=<id>) pre-selects that service in the form; `process` renders
- * between the two.
+ * between the two. `photos` are rendered on the server and passed in by service id.
  */
-export default function ServicesExperience({ process }: { process: React.ReactNode }) {
+export default function ServicesExperience({
+  photos,
+  process,
+}: {
+  photos: Record<string, React.ReactNode>;
+  process: React.ReactNode;
+}) {
   const [service, setService] = useState<ServiceId>(SERVICES[0].id);
   const [session, setSession] = useState(0);
 
@@ -36,7 +42,7 @@ export default function ServicesExperience({ process }: { process: React.ReactNo
             <div className="section-intro section-intro--split">
               <div>
                 <p className="eyebrow">Six ways we can help</p>
-                <h2 id="services-title" className="h-xl" style={{ marginTop: "1rem" }}>
+                <h2 id="services-title" className="h-xl">
                   Choose where you <em>need us.</em>
                 </h2>
               </div>
@@ -48,23 +54,24 @@ export default function ServicesExperience({ process }: { process: React.ReactNo
           </Reveal>
           <div className="grid-2">
             {SERVICES.map((s, i) => (
-              <Reveal key={s.id} delay={(i % 2) * 80}>
-                <article className={`card card--${s.tone} service-card`} id={s.id} style={{ height: "100%" }}>
-                  <div className="icon-badge"><Icon name={s.icon} /></div>
-                  <h3>{s.title}</h3>
-                  <p className="lead-sm">{s.summary}</p>
-                  <ul>
-                    {s.points.map((p) => (
-                      <li key={p}><Icon name="check" size={18} />{p}</li>
-                    ))}
-                  </ul>
-                  <a
-                    href="#enquire"
-                    className="card__cta"
-                    onClick={() => choose(s.id)}
-                  >
-                    Enquire about {s.title} <Icon name="arrow" size={18} />
-                  </a>
+              <Reveal key={s.id} delay={(i % 2) * 60}>
+                <article className="service" id={s.id}>
+                  {photos[s.id]}
+                  <div className="service__body">
+                    <div className="service__head">
+                      <Icon name={s.icon} />
+                      <h3>{s.title}</h3>
+                    </div>
+                    <p>{s.summary}</p>
+                    <ul>
+                      {s.points.map((p) => (
+                        <li key={p}><Icon name="check" size={18} />{p}</li>
+                      ))}
+                    </ul>
+                    <a href="#enquire" className="link-arrow" onClick={() => choose(s.id)}>
+                      Enquire about {s.title} <Icon name="arrow" size={18} />
+                    </a>
+                  </div>
                 </article>
               </Reveal>
             ))}
@@ -74,7 +81,7 @@ export default function ServicesExperience({ process }: { process: React.ReactNo
 
       {process}
 
-      <section id="enquire" className="section section--sage" aria-labelledby="enquire-title">
+      <section id="enquire" className="section section--tint" aria-labelledby="enquire-title">
         <div className="container split">
           <Reveal>
             <p className="eyebrow">Enquire</p>

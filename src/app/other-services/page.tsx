@@ -4,6 +4,7 @@ import Photo from "@/components/Photo";
 import PhotoBand from "@/components/PhotoBand";
 import Reveal from "@/components/Reveal";
 import ServicesExperience from "@/components/ServicesExperience";
+import { SERVICES } from "@/config/services";
 
 export const metadata: Metadata = {
   title: "Other Services",
@@ -22,11 +23,11 @@ const PROCESS = [
 export default function OtherServices() {
   return (
     <>
-      <section className="page-hero page-hero--blush" aria-labelledby="h1">
+      <section className="page-hero page-hero--tint" aria-labelledby="h1">
         <div className="container page-hero__grid">
           <div className="page-hero__copy">
             <p className="eyebrow">Other Services</p>
-            <h1 id="h1" className="h-display" style={{ fontSize: "clamp(2.8rem, 6vw, 5.2rem)" }}>
+            <h1 id="h1" className="h-display">
               Practical support for <em>your next stage.</em>
             </h1>
             <p className="lead">
@@ -51,11 +52,14 @@ export default function OtherServices() {
       />
 
       <ServicesExperience
+        photos={Object.fromEntries(
+          SERVICES.map((s) => [s.id, <Photo key={s.id} slot={s.photo} sizes="(min-width: 640px) 50vw, 100vw" />]),
+        )}
         process={
-          <section className="section section--forest" aria-labelledby="process-title">
+          <section className="section section--dark" aria-labelledby="process-title">
             <div className="container">
               <Reveal>
-                <h2 id="process-title" className="h-xl" style={{ marginBottom: "3rem" }}>
+                <h2 id="process-title" className="h-xl" style={{ marginBottom: "2.5rem" }}>
                   How we <em>work.</em>
                 </h2>
                 <ol className="steps steps--4">
