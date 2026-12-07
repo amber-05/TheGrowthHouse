@@ -24,9 +24,6 @@ export const SUPPORTERS: Supporter[] = [
   { name: "Ambuquick", role: "Connected business", logo: "/images/ambuquick-logo.png", featured: true },
   { name: "TheHomeIt", role: "Connected business", logo: "/images/thehomeit-logo.png", featured: true },
   { name: "GoLegal", role: "Connected business", logo: "/images/golegal-logo.png", featured: true },
-  { name: "Supporter name", role: "Add logo and video", featured: true },
-  { name: "Supporter name", role: "Add logo and video", featured: true },
-  { name: "Supporter name", role: "Add logo and video", featured: true },
 ];
 
 export const HOME_SUPPORTERS = SUPPORTERS.filter((s) => s.featured).slice(0, 6);

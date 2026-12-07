@@ -107,8 +107,8 @@ em { font-style: normal; color: var(--red); }
 .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: var(--white); border-bottom: 1px solid var(--line); }
 .site-header.is-scrolled { box-shadow: var(--shadow); }
 .site-header .container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
-.brand { font: 800 1.2rem/1 var(--font-head); color: var(--ink); text-decoration: none; letter-spacing: -0.02em; white-space: nowrap; }
-.brand em { color: var(--red); }
+.brand { display: inline-flex; align-items: center; gap: .13em; font: 800 clamp(1.1rem, 1.55vw, 1.4rem)/1 var(--font-head); color: var(--ink); text-decoration: none; letter-spacing: -0.04em; white-space: nowrap; }
+.brand__growth { width: clamp(6.8rem, 9vw, 9rem); height: auto; margin: 0 -.04em; transform: translateY(.14rem); }
 .nav { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.75rem); }
 .nav a:not(.btn) { text-decoration: none; font-size: .9rem; font-weight: 500; color: var(--body); padding: .4rem 0; border-bottom: 2px solid transparent; white-space: nowrap; }
 .nav a:not(.btn):hover { color: var(--ink); border-bottom-color: var(--grey-300); }
@@ -143,8 +143,8 @@ em { font-style: normal; color: var(--red); }
 .hero { padding-block: clamp(3rem, 6vw, 5.5rem); border-bottom: 1px solid var(--line); }
 .hero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .hero__copy { display: grid; gap: 1.6rem; justify-items: start; }
-.hero__audience { display: grid; grid-template-columns: repeat(4, 1fr); justify-self: stretch; margin-top: .75rem; border-top: 1px solid var(--line); }
-.hero__audience li { padding: .9rem .75rem 0 0; font-size: .85rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.hero__audience { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-self: stretch; margin-top: .75rem; border-top: 1px solid var(--line); }
+.hero__audience li { display: flex; justify-content: center; padding: .9rem .5rem 0; font-size: .85rem; font-weight: 600; color: var(--ink); line-height: 1.35; text-align: center; }
 .hero__media { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .hero__main { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
 .hero__small { aspect-ratio: 16 / 10; }

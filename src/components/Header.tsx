@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/config/site";
@@ -38,7 +39,9 @@ export default function Header() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="container">
         <Link href="/" className="brand" aria-label="The Growth House, home">
-          The <em>Growth</em> House
+          <span>The</span>
+          <Image className="brand__growth" src="/images/growth-wordmark.png" alt="" width={800} height={320} priority />
+          <span>House</span>
         </Link>
         <button
           className="menu-toggle"

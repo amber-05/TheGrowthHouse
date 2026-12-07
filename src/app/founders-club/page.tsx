@@ -23,9 +23,9 @@ const AREAS: { icon: IconName; t: string; d: string }[] = [
 
 const PLANS: { name: string; price: string; was?: string; per?: string; save?: string; best?: boolean }[] = [
   { name: "Monthly Plan", price: "₹3,999", per: "/month" },
-  { name: "Quarterly Plan", was: "₹12,000", price: "₹9,999", save: "Save ₹2,001" },
-  { name: "Half-Yearly Plan", was: "₹24,000", price: "₹17,999", save: "Save ₹6,001" },
-  { name: "Yearly Plan", was: "₹48,000", price: "₹23,499", save: "Save ₹24,501", best: true },
+  { name: "Quarterly Plan", was: "₹10,999/-", price: "₹9,999", save: "Save ₹1,000" },
+  { name: "Half-Yearly Plan", was: "₹20,999/-", price: "₹17,999", save: "Save ₹3,000" },
+  { name: "Yearly Plan", was: "₹40,999/-", price: "₹23,499", save: "Save ₹17,500", best: true },
 ];
 
 const STEPS = [

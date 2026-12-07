@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Dancing_Script, Inter, Manrope } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EditLayer from "@/components/EditLayer";
@@ -8,6 +8,7 @@ import "./globals.css";
 
 const head = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const script = Dancing_Script({ subsets: ["latin"], variable: "--font-script", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -30,7 +31,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${head.variable} ${sans.variable}`}>
+    <html lang="en" className={`${head.variable} ${sans.variable} ${script.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a className="skip-link" href="#main">Skip to content</a>
