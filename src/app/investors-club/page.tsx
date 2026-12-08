@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ApplicationForm from "@/components/ApplicationForm";
 import Faq from "@/components/Faq";
+import JsonLd from "@/components/JsonLd";
 import Icon, { type IconName } from "@/components/Icon";
 import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
@@ -35,9 +36,20 @@ const FAQ = [
   { q: "How is my information used?", a: "Only to review your application and contact you. Our Privacy Policy has the details." },
 ];
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
+
 export default function InvestorsClub() {
   return (
     <>
+      <JsonLd data={faqJsonLd} />
       <section className="page-hero page-hero--dark" aria-labelledby="h1">
         <div className="container page-hero__grid">
           <div className="page-hero__copy">

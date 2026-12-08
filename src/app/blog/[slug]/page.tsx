@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdown from "@/lib/markdown";
 import { getPublishedPost } from "@/lib/content";
+import JsonLd from "@/components/JsonLd";
+import { SITE } from "@/config/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,8 +32,21 @@ export default async function BlogPost({ params }: Props) {
   const date = post.published_at
     ? new Date(post.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
     : "";
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt || undefined,
+    datePublished: post.published_at ?? undefined,
+    dateModified: post.updated_at,
+    mainEntityOfPage: `${SITE.url}/blog/${post.slug}`,
+    author: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    image: post.cover_url ?? undefined,
+  };
   return (
     <article className="section post">
+      <JsonLd data={articleJsonLd} />
       <div className="container post__wrap">
         <Link href="/blog" className="post__back">← All articles</Link>
         <p className="eyebrow">{date}</p>
