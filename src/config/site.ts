@@ -1,8 +1,13 @@
 export const SITE = {
   name: "The Growth House",
   // Set NEXT_PUBLIC_SITE_URL to the production custom domain in Vercel, e.g.
-  // https://www.example.com. Do not include a trailing slash.
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://the-growth-house.vercel.app").replace(/\/$/, ""),
+  // https://www.example.com. Do not include a trailing slash. On Vercel, the
+  // production custom domain is used automatically when this is not set.
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined) ??
+    "https://the-growth-house.vercel.app"
+  ).replace(/\/$/, ""),
   description: "A B2B growth partner connecting ambitious businesses with strategic guidance, specialist support and the right people.",
   /**
    * Set NEXT_PUBLIC_CONTACT_EMAIL (e.g. hello@yourdomain.com) and it appears in

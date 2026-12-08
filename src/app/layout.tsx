@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   creator: SITE.name,
   category: "Business services",
   robots: { index: true, follow: true },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/icon.jpg" },
   openGraph: { type: "website", siteName: SITE.name, title: SITE.name, description: SITE.description, url: "/" },
   twitter: { card: "summary", title: SITE.name, description: SITE.description },
   alternates: { canonical: "/" },
